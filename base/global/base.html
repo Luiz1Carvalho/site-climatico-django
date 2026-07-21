@@ -1,0 +1,73 @@
+{% load static %}
+{% include "global/partials/head.html" %}
+
+    <header>
+        {% if cidade %}<h1>{{ cidade }} - {{temperatura}}°C</h1>
+        {% else %}<h1>Procure a Temperatura de uma cidade!</h1>{% endif %}
+    </header>
+
+    <main>
+        <h2>Selecione ou digite uma cidade para saber a temperatura.</h2>
+        
+        <div class="search">
+            <form action="{% url 'home:search' %}" method="get">
+                <input 
+                type="search" 
+                class="search-input" 
+                placeholder="Procurar"
+                id="search"
+                name="q"
+                value = "{{ valor_pesquisa }}"
+                >
+                <button>Pesquisar</button>
+            </form>
+        </div>
+        <div class="mensagem">
+            {% if not valor_pesquisa %}<p></p>
+            {% else %}{% if cidade == None %}<p>Cidade não encontrada.</p>{% endif %}
+            {% endif %}
+            {% if cidade %}<p>A temperatura de {{cidade}} é de {{temperatura}}°C</p>{% endif %}
+        </div>
+        
+
+        <table>
+            <thead>
+                <tr class="table-row-header">
+                    <th class="table-header">Selecione cidades de exemplos</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=Belo Horizonte'">
+                    <td>Belo Horizonte</td>
+                </tr>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=Pedro Leopoldo'">
+                    <td>Pedro Leopoldo</td>
+                </tr>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=Contagem'">
+                    <td>Contagem</td>
+                </tr>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=São Paulo'">
+                    <td>São Paulo</td>
+                </tr>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=Rio de Janeiro'">
+                    <td>Rio de Janeiro</td>
+                </tr>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=Brasília'">
+                    <td>Brasília</td>
+                </tr>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=Xique Xique'">
+                    <td>Xique Xique </td>
+                </tr>
+                <tr class="table-row" onclick="location.href='{% url 'home:search' %}?q=Londres'">
+                    <td>Londres</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </main>
+
+    {% include "global/partials/footer.html" %}
+
+</body>
+</html>
